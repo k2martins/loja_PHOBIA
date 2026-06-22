@@ -1,0 +1,350 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mx-auto p-8">
+
+    <h1 class="
+        text-5xl
+        font-bold
+        text-red-700
+        mb-10
+    ">
+
+        Seu Carrinho
+
+    </h1>
+
+    {% if produtos %}
+
+    <div class="
+        grid
+        grid-cols-1
+        lg:grid-cols-3
+        gap-10
+    ">
+
+        <!-- PRODUTOS -->
+
+        <div class="lg:col-span-2 space-y-6">
+
+            {% for item in produtos %}
+
+                <div class="
+                    bg-zinc-900
+                    rounded-2xl
+                    p-6
+                    shadow-lg
+                    flex
+                    flex-col
+                    md:flex-row
+                    gap-6
+                    items-center
+                ">
+
+                    <!-- IMAGEM -->
+
+                    <img
+                        src="{{ item.produto.imagem.url }}"
+                        class="
+                            w-40
+                            h-40
+                            object-cover
+                            rounded-xl
+                        "
+                    >
+
+                    <!-- INFO -->
+
+                    <div class="flex-1">
+
+                        <h2 class="
+                            text-3xl
+                            font-bold
+                            mb-2
+                        ">
+
+                            {{ item.produto.nome }}
+
+                        </h2>
+
+                        <p class="
+                            text-zinc-400
+                            mb-4
+                        ">
+
+                            {{ item.produto.descricao|truncatewords:20 }}
+
+                        </p>
+
+                        <p class="
+                            text-red-700
+                            text-2xl
+                            font-bold
+                        ">
+
+                            R$ {{ item.produto.preco }}
+
+                        </p>
+
+                    </div>
+
+                    <!-- QUANTIDADE -->
+
+                    <div class="
+                        flex
+                        flex-col
+                        items-center
+                        gap-3
+                    ">
+
+                        <div class="
+                            flex
+                            items-center
+                            gap-3
+                        ">
+
+                            <a
+                                href="{% url 'diminuir_quantidade' item.produto.id %}"
+                            >
+
+                                <button class="
+                                    bg-zinc-800
+                                    hover:bg-zinc-700
+                                    w-10
+                                    h-10
+                                    rounded-lg
+                                    text-xl
+                                ">
+
+                                    -
+
+                                </button>
+
+                            </a>
+
+                            <span class="
+                                text-2xl
+                                font-bold
+                            ">
+
+                                {{ item.quantidade }}
+
+                            </span>
+
+                            <a
+                                href="{% url 'adicionar_carrinho' item.produto.id %}"
+                            >
+
+                                <button class="
+                                    bg-red-800
+                                    hover:bg-red-700
+                                    w-10
+                                    h-10
+                                    rounded-lg
+                                    text-xl
+                                ">
+
+                                    +
+
+                                </button>
+
+                            </a>
+
+                        </div>
+
+                        <a
+                            href="{% url 'remover_carrinho' item.produto.id %}"
+                        >
+
+                            <button class="
+                                bg-red-900
+                                hover:bg-red-800
+                                px-4
+                                py-2
+                                rounded-lg
+                            ">
+
+                                Remover
+
+                            </button>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- RESUMO -->
+
+        <div>
+
+            <div class="
+                bg-zinc-900
+                rounded-2xl
+                p-8
+                shadow-lg
+                sticky
+                top-10
+            ">
+
+                <h2 class="
+                    text-3xl
+                    font-bold
+                    mb-8
+                ">
+
+                    Resumo
+
+                </h2>
+
+                <div class="
+                    flex
+                    justify-between
+                    mb-4
+                    text-lg
+                ">
+
+                    <span>
+
+                        Itens
+
+                    </span>
+
+                    <span>
+
+                        {{ quantidade_carrinho }}
+
+                    </span>
+
+                </div>
+
+                <div class="
+                    flex
+                    justify-between
+                    mb-8
+                    text-2xl
+                    font-bold
+                ">
+
+                    <span>
+
+                        Total
+
+                    </span>
+
+                    <span class="text-red-700">
+
+                        R$ {{ total }}
+
+                    </span>
+
+                </div>
+
+                <a
+                    href="{% url 'finalizar_pedido' %}"
+                >
+
+                    <button class="
+                        w-full
+                        bg-red-800
+                        hover:bg-red-700
+                        py-4
+                        rounded-xl
+                        text-xl
+                        font-bold
+                    ">
+
+                        Finalizar Compra
+
+                    </button>
+
+                </a>
+
+                <a
+                    href="{% url 'home' %}"
+                >
+
+                    <button class="
+                        w-full
+                        mt-4
+                        bg-zinc-800
+                        hover:bg-zinc-700
+                        py-4
+                        rounded-xl
+                    ">
+
+                        Continuar Comprando
+
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+        <!-- CARRINHO VAZIO -->
+
+        <div class="
+            bg-zinc-900
+            rounded-2xl
+            p-16
+            text-center
+            shadow-lg
+        ">
+
+            <h2 class="
+                text-4xl
+                font-bold
+                mb-6
+            ">
+
+                Seu carrinho está vazio 😢
+
+            </h2>
+
+            <p class="
+                text-zinc-400
+                mb-8
+            ">
+
+                Explore os produtos e encontre algo aterrorizante.
+
+            </p>
+
+            <a
+                href="{% url 'home' %}"
+            >
+
+                <button class="
+                    bg-red-800
+                    hover:bg-red-700
+                    px-8
+                    py-4
+                    rounded-xl
+                    text-xl
+                    font-bold
+                ">
+
+                    Explorar Produtos
+
+                </button>
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

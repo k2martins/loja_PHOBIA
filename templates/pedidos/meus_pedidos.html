@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Meus Pedidos</h1>
+
+{% for pedido_info in pedidos_com_total %}
+
+<div>
+
+    <h2>
+        Pedido #{{ pedido_info.pedido.id }}
+    </h2>
+
+    <p>
+        Data:
+        {{ pedido_info.pedido.criado_em }}
+    </p>
+
+    <h3>Produtos:</h3>
+
+    {% for item in pedido_info.itens %}
+
+        <p>
+            {{ item.produto.nome }}
+            —
+            Quantidade:
+            {{ item.quantidade }}
+        </p>
+
+    {% endfor %}
+
+    <h3>
+        Total:
+        R$ {{ pedido_info.total }}
+    </h3>
+
+</div>
+
+<hr>
+
+{% empty %}
+
+<p>
+    Você ainda não fez pedidos.
+</p>
+
+{% endfor %}
+
+{% endblock %}

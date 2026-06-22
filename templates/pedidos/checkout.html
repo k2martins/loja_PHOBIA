@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Checkout</h1>
+
+{% for item in produtos %}
+
+<div>
+
+    <h2>{{ item.produto.nome }}</h2>
+
+    <p>
+        Quantidade:
+        {{ item.quantidade }}
+    </p>
+
+    <p>
+        Subtotal:
+        R$ {{ item.subtotal }}
+    </p>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+<h2>Total: R$ {{ total }}</h2>
+
+<a href="{% url 'finalizar_pedido' %}">
+    <button>
+        Finalizar Pedido
+    </button>
+</a>
+
+{% endblock %}

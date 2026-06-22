@@ -1,0 +1,244 @@
+/* FUNDO GERAL */
+
+body {
+
+    background:
+        radial-gradient(
+            circle at top,
+            #1a0000,
+            #000000 60%
+        );
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: #090909;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #7f1d1d;
+
+    border-radius: 20px;
+
+}
+
+
+/* SELEÇÃO */
+
+::selection {
+
+    background: #991b1b;
+
+    color: white;
+
+}
+
+
+/* LOGO */
+
+.logo-phobia {
+
+    text-shadow:
+        0 0 5px #991b1b,
+        0 0 10px #991b1b,
+        0 0 20px #7f1d1d;
+
+    transition: 0.3s;
+
+}
+
+.logo-phobia:hover {
+
+    text-shadow:
+        0 0 10px #ef4444,
+        0 0 20px #ef4444,
+        0 0 40px #ef4444;
+
+}
+
+
+/* CARDS */
+
+.card-produto {
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+
+}
+
+.card-produto:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 0 20px rgba(127, 29, 29, 0.7);
+
+}
+
+
+/* BOTÕES */
+
+button {
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.3s;
+
+}
+
+button:hover {
+
+    transform: scale(1.03);
+
+    box-shadow:
+        0 0 15px rgba(239, 68, 68, 0.5);
+
+}
+
+
+/* GLITCH */
+
+.glitch {
+
+    position: relative;
+
+}
+
+.glitch::before,
+
+.glitch::after {
+
+    content: attr(data-text);
+
+    position: absolute;
+
+    left: 0;
+
+    width: 100%;
+
+    overflow: hidden;
+
+}
+
+.glitch::before {
+
+    animation: glitchTop 2s infinite linear;
+
+    color: #ff0000;
+
+    z-index: -1;
+
+}
+
+.glitch::after {
+
+    animation: glitchBottom 1.5s infinite linear;
+
+    color: #991b1b;
+
+    z-index: -2;
+
+}
+
+@keyframes glitchTop {
+
+    0% {
+
+        clip-path: inset(0 0 80% 0);
+
+        transform: translate(-2px, -2px);
+
+    }
+
+    20% {
+
+        clip-path: inset(10% 0 60% 0);
+
+        transform: translate(2px, 2px);
+
+    }
+
+    40% {
+
+        clip-path: inset(40% 0 30% 0);
+
+        transform: translate(-1px, 1px);
+
+    }
+
+    60% {
+
+        clip-path: inset(60% 0 10% 0);
+
+        transform: translate(1px, -1px);
+
+    }
+
+    100% {
+
+        clip-path: inset(0 0 80% 0);
+
+        transform: translate(0);
+
+    }
+
+}
+
+@keyframes glitchBottom {
+
+    0% {
+
+        clip-path: inset(80% 0 0 0);
+
+        transform: translate(2px, 2px);
+
+    }
+
+    20% {
+
+        clip-path: inset(60% 0 10% 0);
+
+        transform: translate(-2px, -2px);
+
+    }
+
+    40% {
+
+        clip-path: inset(30% 0 40% 0);
+
+        transform: translate(1px, -1px);
+
+    }
+
+    60% {
+
+        clip-path: inset(10% 0 60% 0);
+
+        transform: translate(-1px, 1px);
+
+    }
+
+    100% {
+
+        clip-path: inset(80% 0 0 0);
+
+        transform: translate(0);
+
+    }
+
+}
